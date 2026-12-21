@@ -36,11 +36,11 @@
 #define QUICK_TAP_MS 150
 
 &lt {
-    quick_tap_ms = <QUICK_TAP_MS>;
+    quick-tap-ms = <QUICK_TAP_MS>;
 };
 
 &mt {
-    quick_tap_ms = <QUICK_TAP_MS>;
+    quick-tap-ms = <QUICK_TAP_MS>;
 };
 
 / {
@@ -217,7 +217,6 @@
     behaviors {
             hm: homerow_mods {
                     compatible = "zmk,behavior-hold-tap";
-                    label = "HOMEROW_MODS";
                     #binding-cells = <2>;
                     tapping-term-ms = <250>;
                     quick-tap-ms = <QUICK_TAP_MS>;
@@ -226,7 +225,6 @@
             };
             hl: homerow_layers {
                     compatible = "zmk,behavior-hold-tap";
-                    label = "HOMEROW_LAYERS";
                     #binding-cells = <2>;
                     tapping-term-ms = <150>;
                     quick-tap-ms = <QUICK_TAP_MS>;
@@ -235,14 +233,12 @@
             };
             tabspace: tab_space  {
                     compatible = "zmk,behavior-mod-morph";
-                    label = "TAB_SPACE";
                     #binding-cells = <0>;
                     bindings = <&mt LSHIFT SPACE>, <&kp TAB>;
                     mods = <(MOD_LALT | MOD_RALT)>;
             };
             enie: enie  {
                     compatible = "zmk,behavior-mod-morph";
-                    label = "ENIE";
                     #binding-cells = <0>;
                     bindings = <&enie_lower>, <&enie_upper>;
                     mods = <(MOD_LSFT | MOD_RSFT)>;
