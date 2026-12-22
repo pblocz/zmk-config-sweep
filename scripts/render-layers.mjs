@@ -164,6 +164,8 @@ function describe(b) {
       return { tap: "SPACE", hold: "hold LSHIFT", note: "ALT: TAB", kind: "macro" };
     case "at_at":
       return { tap: "@@", kind: "macro" };
+    case "bapp":
+      return { tap: "BATT %", kind: "macro" };
     default:
       return { tap: `${b.name} ${b.args.join(" ")}`.trim(), kind: "other" };
   }

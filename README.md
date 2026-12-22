@@ -10,7 +10,7 @@ The left half is the central and runs the keymap. The right half is the peripher
 | `build.yaml` | The build matrix. Two entries: `nice_nano_v2` with shield `cradio_left`, and `nice_nano_v2` with shield `cradio_right`. |
 | `config/cradio.keymap` | The keymap. Both halves use it. |
 | `config/cradio.conf` | Kconfig for both halves: keyboard name `Cradio Pblocz`, BLE transmit power `+8`, the peripheral battery settings, and deep sleep. |
-| `config/west.yml` | The manifest. It pins ZMK to tag `v0.3.0` and imports `app/west.yml`, which brings Zephyr 3.5. |
+| `config/west.yml` | The manifest. It pins ZMK to tag `v0.3.0` and imports `app/west.yml`, which brings Zephyr 3.5. It also adds the `zmk-behavior-battery-percentage-printer` module. |
 | `.github/workflows/build.yml` | The build and release workflow. |
 | `scripts/render-layers.mjs` | A script that renders every layer as an HTML page. |
 | `docs/layers/*.png` | The rendered picture of each layer, one file per layer. |
@@ -78,7 +78,7 @@ Hold the `BSPC` or the `ENTER` thumb to reach it.
 
 - The top row gives `&bt BT_SEL 0` to `4`, `HOME` at U, `END` at I, and `PSCRN` at P.
 - The home row gives `&bt BT_CLR` and arrow keys at H to K.
-- The bottom row gives `&bootloader` at Z, `&sys_reset` at X, `&sys_reset` at ., and `&bootloader` at /.
+- The bottom row gives `&bootloader` at Z, `&sys_reset` at X, `&bapp` at B and N, `&sys_reset` at ., and `&bootloader` at /.
 - Thumb 30 is `&to FACTORIO_LAYER`.
 
 ### `FACTORIO_LAYER` (3)
@@ -110,6 +110,7 @@ The two other combos on this layer are D+F for TAB and E+R for ESC.
 | `enie` | mod-morph | Sends Alt plus keypad `0241` for ñ. With Shift held it sends Alt plus keypad `0209` for Ñ. |
 | `enie_lower`, `enie_upper` | macros | Press Alt, tap the keypad digits, release Alt. |
 | `at_at` | macro | Taps `@` two times. |
+| `&bapp` | behavior from the `zmk-behavior-battery-percentage-printer` module | Types the battery level of the half of the pressed key, for example `89% `. Used on `BT_CTRL` at B and N. |
 
 The hold-tap behaviors `hm` and `hl` use `flavor = "tap-preferred"`.
 The built-in `&mt` uses `flavor = "hold-preferred"` and `tapping-term-ms` 200.
@@ -182,6 +183,21 @@ A hold of `&lt` or `&hl` activates a layer while the key is down.
 A reset also clears the layer state, because ZMK starts on `DEFAULT`.
 Deep sleep (`CONFIG_ZMK_SLEEP=y` in `config/cradio.conf`) clears the layer state too.
 The keyboard enters deep sleep after 15 minutes idle and starts on `DEFAULT` after a wake.
+
+## Battery level
+
+`config/cradio.conf` sets `CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_FETCHING=y` and `CONFIG_ZMK_SPLIT_BLE_CENTRAL_BATTERY_LEVEL_PROXY=y`.
+The central half then reports the battery level of the right half in a second Bluetooth Battery Service.
+ZMK states that host support for multiple battery levels is undefined, and most hosts show only the central battery.
+
+As a fallback, the `&bapp` behavior types the level as keycodes, for example `89% `.
+It reads the `source` of the key press:
+
+- Position 24 (B) is on the left half, the central. `&bapp` there types the central battery level.
+- Position 25 (N) is on the right half, the peripheral. `&bapp` there types the right half battery level.
+
+The right half sends its level to the central each 60 s (`CONFIG_ZMK_BATTERY_REPORT_INTERVAL`).
+Before the first report after power-on, the central holds the value 0, so `&bapp` types `0% `.
 
 ## Render the layers
 

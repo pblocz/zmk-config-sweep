@@ -2,10 +2,15 @@ manifest:
   remotes:
     - name: zmkfirmware
       url-base: https://github.com/zmkfirmware
+    - name: badjeff
+      url-base: https://github.com/badjeff
   projects:
     - name: zmk
       remote: zmkfirmware
       revision: edf5c0814fd3ea202e43aad2d68fd32e882a518c # v0.3.0
       import: app/west.yml
+    - name: zmk-behavior-battery-percentage-printer
+      remote: badjeff
+      revision: e111cbc6ac66caaa157daeb58eda3c8e2b43153a
   self:
     path: config
