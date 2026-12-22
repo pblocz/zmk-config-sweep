@@ -13,6 +13,7 @@ The left half is the central and runs the keymap. The right half is the peripher
 | `config/west.yml` | The manifest. It pins ZMK to tag `v0.3.0` and imports `app/west.yml`, which brings Zephyr 3.5. |
 | `.github/workflows/build.yml` | The build and release workflow. |
 | `scripts/render-layers.mjs` | A script that renders every layer as an HTML page. |
+| `docs/layers/*.png` | The rendered picture of each layer, one file per layer. |
 
 ## Build pipeline
 
@@ -47,6 +48,8 @@ The keymap defines layers 0 to 3.
 
 ### `DEFAULT` (0)
 
+![DEFAULT layer](docs/layers/default.png)
+
 | Row | Left five | Right five |
 | --- | --- | --- |
 | 0 | Q W E R T | Y U I O P |
@@ -55,6 +58,8 @@ The keymap defines layers 0 to 3.
 | Thumbs | `&lt BT_CTRL BSPC`, `&mt LSHIFT ESC` | `&tabspace`, `&lt BT_CTRL ENTER` |
 
 ### `NUM_MODS` (1)
+
+![NUM_MODS layer](docs/layers/num-mods.png)
 
 Hold `F` or `J` on the default layer to reach it.
 
@@ -67,6 +72,8 @@ Each number and F-key pair is a hold-tap: hold gives the F-key, tap gives the nu
 
 ### `BT_CTRL` (2)
 
+![BT_CTRL layer](docs/layers/bt-ctrl.png)
+
 Hold the `BSPC` or the `ENTER` thumb to reach it.
 
 - The top row gives `&bt BT_SEL 0` to `4`, `HOME` at U, `END` at I, and `PSCRN` at P.
@@ -75,6 +82,8 @@ Hold the `BSPC` or the `ENTER` thumb to reach it.
 - Thumb 30 is `&to FACTORIO_LAYER`.
 
 ### `FACTORIO_LAYER` (3)
+
+![FACTORIO_LAYER layer](docs/layers/factorio.png)
 
 `&to FACTORIO_LAYER` activates it and deactivates all other layers.
 It stays active until another layer change.
@@ -190,3 +199,6 @@ Pass a keymap path and an output path to change them:
 ```
 node scripts/render-layers.mjs config/cradio.keymap /tmp/zmk-layers.html
 ```
+
+The files in `docs/layers/` are screenshots of this page, one per layer section.
+Make them again from the page in a browser after a keymap change.
